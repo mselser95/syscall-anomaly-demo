@@ -1,0 +1,19 @@
+# Scratch. run-demo.sh creates this at the start of every run and teardown.sh
+# removes it and counts.
+#
+# NOTE, learned expensively in a sibling demo: git cannot track an empty
+# directory, so a `.gitignore` entry for a directory whose contents are ignored
+# leaves that directory ABSENT in a fresh clone. Anything that writes into it
+# without an `mkdir -p` first fails with an error about the write, not about the
+# missing directory -- in that case `curl` exiting 56, which reads as a network
+# fault. Nothing in this repo is gitignored except paths that run-demo.sh
+# creates with `mkdir -p` itself.
+work/
+
+# scripts/gate-non-vacuity.py imports scripts/gate.py -- deliberately, so the
+# mutations are applied to the SAME predicate code the row runs, not to a copy.
+# CPython writes a bytecode cache next to the sources for that. run-demo.sh
+# exports PYTHONDONTWRITEBYTECODE=1 so it never appears; this is the belt for a
+# run started some other way, and teardown.sh removes it and counts.
+scripts/__pycache__/
+__pycache__/

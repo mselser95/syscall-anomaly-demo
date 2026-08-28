@@ -1,0 +1,11 @@
+DETECTION IS NOT PREVENTION
+  Event 2 fired 'SCA Write below etc' with nonce scan1bce4d9a02.
+  After the alert, the file is still there:
+    /etc/sca-planted.conf -> scan1bce4d9a02
+
+  Falco observes the syscall on its way through the kernel and reports it.
+  It does not block it. The shell ran, the file was written, the connection
+  completed. Everything this demo detects, it detects having happened.
+  Preventing it is a different mechanism -- seccomp, AppArmor, a read-only
+  root filesystem, an egress NetworkPolicy -- and none of those is what a
+  runtime-detection gate measures.

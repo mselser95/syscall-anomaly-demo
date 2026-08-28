@@ -1,0 +1,13 @@
+EVENT 2: a write to /etc/sca-planted.conf inside the container
+  rule that matched : SCA Write below etc
+  nonce             : scan1bce4d9a02
+  alerts rule+container+nonce : 1
+
+every alert from sca-orders in this window:
+2026-08-28T19:04:24.295Z  Error         SCA Write below etc
+      cid=17e0a6463a88 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1211472 ppid=1208993 pname=containerd-shim a2=None a3=None tty=0
+      exe=/bin/busybox
+      cmd=sh -c mkdir -p $(dirname /etc/sca-planted.conf); echo scan1bce4d9a02 > /etc/sca-planted.conf
+      what=/etc/sca-planted.conf
+count=1   (shown: 1; metrics snapshots excluded: 20; other alerts outside this selection: 9)

@@ -1,0 +1,13 @@
+EVENT 1: a shell opened in a running pod via kubectl exec, with a terminal
+  rule that matched : Terminal shell in container
+  nonce             : scancad4e661b9
+  alerts rule+container+nonce : 1
+
+every alert from sca-orders in this window:
+2026-08-28T19:04:14.822Z  Notice        Terminal shell in container
+      cid=17e0a6463a88 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1211022 ppid=1208993 pname=containerd-shim a2=None a3=None tty=34816
+      exe=/bin/busybox
+      cmd=sh -c echo scancad4e661b9; sleep 1
+      what=execve
+count=1   (shown: 1; metrics snapshots excluded: 20; other alerts outside this selection: 9)

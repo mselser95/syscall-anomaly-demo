@@ -1,0 +1,53 @@
+MECHANISM DISCRIMINATION
+  Three causes give the identical symptom 'no alert'. All three are read
+  out of the sensor rather than assumed:
+
+  (a) the rules do not cover the behaviour
+      -> the loaded rule list in 03-rules-loaded.txt, and the rule
+         conditions printed from inside the running container
+  (b) the sensor never saw the syscall
+      -> scap.n_drops = 0 over 187996 events in the action window
+      -> plus a liveness beacon in the SAME container: 1 alert(s), nonce scanbe308c3c62
+  (c) the rule matched and the output was suppressed or lost
+      -> falco.rules.matches_total = 9 (cumulative), and
+         falco.outputs_queue_num_drops, both from the sensor's metrics
+
+snapshots            9
+scap.engine_name     modern_bpf
+falco.version        0.44.1
+falco.kernel_release 6.12.76-linuxkit
+scap.n_evts          482760
+scap.n_evts_delta    236605
+scap.n_drops         0
+scap.n_drops_delta   0
+scap.n_drops_perc    0.0
+rules.matches_total  10
+outputs_queue_drops  0
+sha256_rules_file.falco_rules_yaml 1c15d5d543635b76e31cca39d7df8bf4caf50a428613c314d92986a23bfcb617
+sha256_rules_file.sca_rules_yaml 74e7ad76ca49fda8d6c781183bfcfd41bbf2b0130c1f8a25108a8ecbfdc30801
+
+EVERY alert this run produced, by rule and namespace:
+-- THIS CLUSTER: 6 alert(s)
+    2  Contact K8S API Server From Container  |  ns=sca-app pod=sca-orders image=docker.io/library/alpine cid=17e0a6463a88
+    2  Terminal shell in container  |  ns=sca-app pod=sca-orders image=docker.io/library/alpine cid=17e0a6463a88
+    1  SCA Write below etc  |  ns=sca-app pod=sca-orders image=docker.io/library/alpine cid=17e0a6463a88
+    1  Terminal shell in container  |  ns=sca-app pod=sca-canary image=docker.io/library/alpine cid=78fc5d0f3e3f
+-- NOT THIS CLUSTER: 4 alert(s)
+    3  Read sensitive file untrusted  |  ns=None pod=None image=None cid=b795c0947fe3
+    1  Run shell untrusted  |  ns=None pod=None image=None cid=b795c0947fe3
+   10  TOTAL alerts (metrics snapshots excluded: 20)
+      'NOT THIS CLUSTER' is not a bug and not noise from the workload:
+      the eBPF probe is attached to the KERNEL, so it observes every
+      container on this machine, including other kind clusters. The
+      container plugin cannot resolve their k8s metadata because they
+      are not in this node's containerd, which is what makes them
+      distinguishable. See in_cluster() in scripts/alerts.py.
+
+the beacon alert:
+2026-08-28T19:04:50.374Z  Notice        Terminal shell in container
+      cid=17e0a6463a88 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1212945 ppid=1208993 pname=containerd-shim a2=None a3=None tty=34816
+      exe=/bin/busybox
+      cmd=sh -c echo scanbe308c3c62; sleep 1
+      what=execve
+count=1   (shown: 1; metrics snapshots excluded: 20; other alerts outside this selection: 9)

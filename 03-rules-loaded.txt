@@ -1,0 +1,92 @@
+RULES LOADED, read out of the running sensor
+  enabled rules in total : 26
+  stock ruleset sha256   : 1c15d5d543635b76e31cca39d7df8bf4caf50a428613c314d92986a23bfcb617
+
+Search Private Keys or Passwords
+Clear Log Activities
+Remove Bulk Data from Disk
+Create Symlink Over Sensitive Files
+Create Hardlink Over Sensitive Files
+Packet socket created in container
+Redirect STDOUT/STDIN to Network Connection in Container
+Linux Kernel Module Injection Detected
+Debugfs Launched in Privileged Container
+Detect release_agent File Container Escapes
+PTRACE attached to process
+Read sensitive file trusted after startup
+Read sensitive file untrusted
+Run shell untrusted
+System user interactive
+Terminal shell in container
+PTRACE anti-debug attempt
+Contact K8S API Server From Container
+Netcat Remote Code Execution in Container
+Directory traversal monitored file read
+Find AWS Credentials
+Execution from /dev/shm
+Drop and execute new binary in container
+Disallowed SSH Connection Non Standard Port
+Fileless execution via memfd_create
+SCA Write below etc
+
+The conditions of the two STOCK rules this demo relies on, printed from
+the rules file inside the running container (not from a copy in this repo):
+713:- rule: Terminal shell in container
+714-  desc: >
+715-    A shell was used as the entrypoint/exec point into a container with an attached terminal. Parent process may have
+716-    legitimately already exited and be null (read container_entrypoint macro). Common when using "kubectl exec" in Kubernetes.
+717-    Correlate with k8saudit exec logs if possible to find user or serviceaccount token used (fuzzy correlation by namespace and pod name).
+718-    Rather than considering it a standalone rule, it may be best used as generic auditing rule while examining other triggered
+719-    rules in this container/tty.
+720-  condition: >
+721-    spawned_process
+722-    and container
+723-    and shell_procs
+724-    and proc.tty != 0
+725-    and container_entrypoint
+
+821:- macro: k8s_api_server
+822-  condition: (fd.sip.name="kubernetes.default.svc.cluster.local")
+823-
+
+827:- rule: Contact K8S API Server From Container
+828-  desc: >
+829-    Detect attempts to communicate with the K8S API Server from a container by non-profiled users. Kubernetes APIs play a
+830-    pivotal role in configuring the cluster management lifecycle. Detecting potential unauthorized access to the API server
+831-    is of utmost importance. Audit your complete infrastructure and pinpoint any potential machines from which the API server
+832-    might be accessible based on your network layout. If Falco can't operate on all these machines, consider analyzing the
+833-    Kubernetes audit logs (typically drained from control nodes, and Falco offers a k8saudit plugin) as an additional data
+834-    source for detections within the control plane.
+835-  condition: >
+836-    evt.type=connect
+837-    and (fd.typechar=4 or fd.typechar=6)
+838-    and container
+839-    and k8s_api_server
+840-    and not k8s_containers
+841-    and not user_known_contact_k8s_api_server_activities
+842-  output: Unexpected connection to K8s API Server from container | connection=%fd.name lport=%fd.lport rport=%fd.rport fd_type=%fd.type fd_proto=%fd.l4proto evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty
+843-  priority: NOTICE
+
+798:- macro: k8s_containers
+799-  condition: >
+800-    (container.image.repository in (gcr.io/google_containers/hyperkube-amd64,
+801-     gcr.io/google_containers/kube2sky,
+802-     docker.io/sysdig/sysdig, sysdig/sysdig,
+803-     docker.io/kiwigrid/k8s-sidecar, quay.io/kiwigrid/k8s-sidecar, ghcr.io/kiwigrid/k8s-sidecar,
+804-     registry.k8s.io/sig-storage/snapshot-controller,
+805-     fluent/fluentd-kubernetes-daemonset, prom/prometheus,
+806-     falco_containers,
+807-     falco_no_driver_containers,
+808-     ibm_cloud_containers,
+809-     docker.io/velero/velero, velero/velero,
+810-     registry.k8s.io/sig-storage/nfs-subdir-external-provisioner,
+811-     quay.io/metallb/controller, quay.io/metallb/speaker,
+812-     quay.io/jetstack/cert-manager-cainjector, weaveworks/kured,
+813-     quay.io/prometheus-operator/prometheus-operator,
+814-     quay.io/prometheus/prometheus,
+815-     registry.k8s.io/ingress-nginx/kube-webhook-certgen, quay.io/spotahome/redis-operator,
+816-     registry.opensource.zalan.do/acid/postgres-operator, registry.opensource.zalan.do/acid/postgres-operator-ui,
+817-     rabbitmqoperator/cluster-operator, quay.io/kubecost1/kubecost-cost-model,
+818-     docker.io/bitnami/prometheus, docker.io/bitnami/kube-state-metrics, mcr.microsoft.com/oss/azure/aad-pod-identity/nmi)
+819-     or (k8s.ns.name = "kube-system"))
+820-

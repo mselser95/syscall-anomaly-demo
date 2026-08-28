@@ -1,0 +1,13 @@
+EVENT 3: an outbound TCP connection to the Kubernetes API server from a process that had never made one
+  rule that matched : Contact K8S API Server From Container
+  nonce             : scanceef591f69
+  alerts rule+container+nonce : 1
+
+every alert from sca-orders in this window:
+2026-08-28T19:04:32.754Z  Notice        Contact K8S API Server From Container
+      cid=17e0a6463a88 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1211893 ppid=1211886 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=wget -q -T 5 -O /dev/null --no-check-certificate https://kubernetes.default.svc.cluster.local/version?sca=scanceef591f69
+      what=10.244.0.5:45382->10.96.0.1:443
+count=1   (shown: 1; metrics snapshots excluded: 20; other alerts outside this selection: 9)

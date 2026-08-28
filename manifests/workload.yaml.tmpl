@@ -1,0 +1,51 @@
+# The normal workload. __IMAGE__, __PULL_POLICY__ and __NS__ are substituted by
+# run-demo.sh -- the `trusted-image` control changes ONLY __IMAGE__, so the
+# process, the arguments, the syscalls and the destination are identical between
+# the validated run and that control.
+#
+# What makes it a useful baseline is that it is not idle. Every second it
+# execve()s two child processes and performs a real DNS resolution, so a
+# baseline of ZERO alerts is a statement about a container that is doing work,
+# not about a container that is asleep. `scap.n_evts` in Falco's own metrics is
+# asserted to be climbing during the baseline for the same reason, and
+# run-demo.sh separately EXECUTES this workload's own loop once and requires it
+# to exit 0 before trusting the baseline.
+#
+# That last check exists because of a real defect in an earlier version of this
+# file. It ran `httpd -f -h /srv -p 8080 &` and then polled itself with wget
+# once a second. Alpine's busybox does NOT build the httpd applet
+# (`sh: httpd: not found`), so the server never existed and every poll failed
+# with "Connection refused" -- into `2>/dev/null`, once a second, for the whole
+# demo. Nothing went red. The baseline was still a baseline, because a failed
+# connect is as much a syscall as a successful one, but this file's comment
+# described behaviour that was not happening, and it was found only when a
+# CONTROL tried to connect to the port and was refused. An assertion that a
+# workload behaves as advertised is not paranoia; it is the same discipline the
+# demo applies to the detector.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sca-orders
+  namespace: __NS__
+  labels: { app: sca-orders }
+spec:
+  containers:
+    - name: app
+      image: __IMAGE__
+      imagePullPolicy: __PULL_POLICY__
+      command: ["/bin/sh", "-c"]
+      args:
+        - |
+          mkdir -p /srv && echo ok > /srv/health
+          while true; do
+            # A real name resolution: a socket, a connect, a sendto and a
+            # recvfrom to the cluster DNS service, once a second. Every applet
+            # used here (nslookup, cat, sleep) is present in alpine's busybox,
+            # which is checked by run-demo.sh rather than assumed.
+            nslookup -type=a kubernetes.default.svc.cluster.local > /dev/null 2>&1
+            cat /srv/health > /tmp/last 2>/dev/null
+            sleep 1
+          done
+      resources:
+        requests: { cpu: 10m, memory: 32Mi }
+        limits: { memory: 128Mi }

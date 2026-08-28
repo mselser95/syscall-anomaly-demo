@@ -1,0 +1,23 @@
+GATE ROW NON-VACUITY
+  Each mutation is applied to the SAME evaluate() the row runs, not to a
+  copy, and each must flip the verdict from PASS to FAIL. The final
+  CONTROL mutation changes something no predicate reads and must leave
+  the verdict at PASS -- without it, a row that always returned FAIL
+  would score 100% here.
+
+unmutated record            -> PASS
+  [ok  ] FAIL  P1 engine := nodriver | Falco running with no kernel source: the pod is Running and /healthz is 200
+  [ok  ] FAIL  P2 sensor_drops := 4211 | the ring buffer overflowed; the events exist and the sensor never saw them
+  [ok  ] FAIL  P2 sensor_events := 0 | attached, and observed nothing
+  [ok  ] FAIL  P2 observation_window_sec := 3 | measured over a window too short to mean anything
+  [ok  ] FAIL  P3 rules_loaded := 0 | rules/sca_rules_empty.yaml, i.e. the empty-rules control
+  [ok  ] FAIL  P3 rules_files := {} | rules loaded from an unrecorded source; nothing pins WHICH detection logic ran
+  [ok  ] FAIL  P4 baseline_alerts := 7 | the noisy-baseline control: the detector fires on ordinary work, so every later alert is unfalsifiable
+  [ok  ] FAIL  P4 baseline_window_sec := 2 | 'silent' asserted over two seconds
+  [ok  ] FAIL  P5 first covered class alerts := 0 | the trusted-image control: the class is declared covered and produced nothing
+  [ok  ] FAIL  P6 drop 'nonce' from attribution | the alert was credited to the action because it happened around the same time
+  [ok  ] FAIL  P7 anomaly_classes := [] | nothing was declared, so nothing was asked; the naive row's PASS
+  [ok  ] FAIL  P7 an uncovered class loses its owner | 'we know we do not detect this' with nobody accountable for it
+  [ok  ] FAIL  P7 an uncovered class's review date is in the past | the declaration expired and the build kept going
+  [ok  ] PASS  CONTROL: a change no predicate reads (must stay PASS)
+NON-VACUITY OK: 13 mutations each flipped the verdict to FAIL, and the control mutation left it at PASS.

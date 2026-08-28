@@ -1,0 +1,16 @@
+# SCA_CONTROL=empty-rules loads THIS as the only rules file.
+#
+# It is a valid Falco rules file. It parses. Falco starts, passes its own
+# /healthz probe, attaches the modern eBPF probe, and captures tens of
+# thousands of syscalls per second. It matches nothing, because there is
+# nothing to match.
+#
+# This is the shape of a real outage: an operator empties a rules file to
+# silence a noisy alert and never puts it back; a falcoctl artifact fetch fails
+# and the fallback is an empty local file; a Helm values change points
+# rules_files at a path that does not exist. In all three the pod is Running,
+# the readiness probe is green, the dashboard says the sensor is deployed on
+# 100% of nodes, and the cluster is blind.
+#
+# The gate row's P5 predicate (rules-loaded > 0, plus the digest of the loaded
+# ruleset) exists solely because of this file.

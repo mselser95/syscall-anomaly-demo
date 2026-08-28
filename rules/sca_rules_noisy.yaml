@@ -1,0 +1,26 @@
+# SCA_CONTROL=noisy-baseline loads this INSTEAD of rules/sca_rules.yaml,
+# alongside the stock ruleset.
+#
+# The rule below is not a straw man. "Alert on every process spawned inside a
+# container" is exactly what a team writes on the first day, and it is the
+# reason so many Falco deployments end up with their outputs routed to a
+# channel nobody reads. It is also, in a sense, closer to the Forrest model
+# than the stock rules are: it is about behaviour rather than about a named
+# bad thing. What it lacks is the other half of that model -- a notion of
+# NORMAL to subtract.
+#
+# The self-check exists because of this rule. If the baseline period is not
+# silent, then every alert the demo produces afterwards is unfalsifiable: a
+# detector that fires on ordinary work would have fired on the three anomalous
+# events too, and the run would have no way to tell the difference. The run
+# refuses to continue and says so.
+
+- rule: SCA Process spawned in container
+  desc: >
+    Every process launched inside any container. The first rule everybody
+    writes, and the reason the baseline self-check exists.
+  condition: >
+    spawned_process and container
+  output: "Process spawned in a container (proc=%proc.name)"
+  priority: WARNING
+  tags: [sca_demo, noisy]

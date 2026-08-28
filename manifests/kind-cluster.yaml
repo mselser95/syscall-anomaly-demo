@@ -1,0 +1,10 @@
+# ONE node. This demo needs a kernel and a kubelet, and nothing else.
+#
+# A multi-node kind cluster costs another full container per node on a Docker
+# VM this demo has to share, and it would buy nothing: Falco is a DaemonSet, so
+# a second node would run a second identical sensor watching a second identical
+# kernel. The property under test is at the kernel boundary of ONE machine.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane

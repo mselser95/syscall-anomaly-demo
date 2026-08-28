@@ -1,0 +1,122 @@
+# Falco configuration for this demo. __RULES_FILES__ is substituted by
+# run-demo.sh, because "which rules are loaded" is the one thing the
+# `empty-rules` control changes and it must be visible in the config, not
+# hidden in a flag.
+#
+# NOTE ON THE IMAGE: the pinned image sets HOST_ROOT=/host. Every host path
+# Falco and its container plugin look at is therefore prefixed with /host,
+# which is why the DaemonSet mounts the node's containerd socket at
+# /host/run/containerd/containerd.sock and not at its own path. Mounting it at
+# the un-prefixed path produced a Falco that started, stayed healthy, captured
+# syscalls, and reported `container.image.repository: null` on every alert --
+# a sensor that is 90% working and silently missing the field the
+# `trusted-image` control turns on.
+
+engine:
+  kind: modern_ebpf
+  modern_ebpf:
+    # One ring buffer per 2 CPUs at the 4th size preset (8MB). On the 16-CPU
+    # Docker VM this demo was measured on that is 8 buffers; `scap.n_drops` is
+    # asserted to be 0, so if this is ever too small the run says so instead of
+    # quietly missing the event it was about to make a claim about.
+    cpus_for_each_buffer: 2
+    buf_size_preset: 4
+    drop_failed_exit: false
+
+rules_files: __RULES_FILES__
+
+# The container plugin is how Falco 0.44 learns container.id, the image
+# repository and the Kubernetes pod/namespace. In 0.39 this was the
+# `container_engines` config block; it was replaced by a plugin, and a config
+# carried over from 0.39 makes Falco refuse to start with
+# "Plugin requirement not satisfied, must load one of: container (>= 0.4.0)".
+plugins:
+  - name: container
+    library_path: libcontainer.so
+    init_config:
+      label_max_len: 100
+      with_size: false
+load_plugins: [container]
+plugins_hostinfo: true
+
+json_output: true
+json_include_output_property: true
+json_include_tags_property: true
+buffered_outputs: false
+stdout_output:
+  enabled: true
+
+# `priority: debug` means NO alert is filtered out by severity. This matters:
+# `Contact K8S API Server From Container` is priority NOTICE, and the very
+# common "reduce the noise" change of setting this to `warning` would silently
+# discard it while Falco stayed healthy and the rule stayed loaded. The demo
+# does not want that failure mode by accident -- see README, "what this does
+# NOT prove".
+priority: debug
+
+# log_level: debug is not decoration. It is what makes these two lines appear
+# in the pod log, and both are DIRECT OBSERVATIONS the run asserts on:
+#   "Opening 'syscall' source with modern BPF probe."   <- which driver attached
+#   "(N) enabled rules in total"                        <- how many rules loaded
+# Without them, "no alert" cannot be told apart from "no rules" or "no sensor".
+log_level: debug
+log_stderr: true
+log_syslog: false
+# The pinned image enables this in /etc/falco/config.d; replacing falco.yaml
+# wholesale drops that default, and Falco falls back to ctime-format log
+# prefixes ("Fri Aug 28 18:06:52 2026: "). Set explicitly so the log prefix is
+# one known shape rather than whichever one the image happened to ship.
+time_format_iso_8601: true
+
+# Drop accounting. A dropped syscall event and a syscall that matched no rule
+# look identical from the outside: no alert. `threshold: 0` logs every
+# occurrence, and the run reads scap.n_drops out of the metrics snapshot below
+# and requires it to be 0 before it is willing to say "the rules did not cover
+# this".
+syscall_event_drops:
+  threshold: 0
+  actions: [log]
+  rate: 10
+  max_burst: 100
+
+# The metrics snapshot is emitted into the same stdout stream as the alerts,
+# every 5 seconds, as a JSON object whose `rule` is
+# "Falco internal: metrics snapshot". Two consequences the harness depends on:
+#
+#   1. It is a HEARTBEAT. Every window boundary in this demo is taken from the
+#      timestamp of the last line Falco itself wrote, so no comparison is ever
+#      made between the host's clock and the node's.
+#   2. It carries scap.engine_name, scap.n_evts, scap.n_drops and
+#      falco.rules.matches_total -- the four numbers that discriminate
+#      "the rule did not match" from "the sensor did not see it" and from
+#      "the rule matched and the output was suppressed".
+#
+# It is also a trap: counting every JSON line as an alert would count these.
+# scripts/alerts.py excludes them by rule name and reports how many it excluded.
+metrics:
+  enabled: true
+  interval: 5s
+  output_rule: true
+  rules_counters_enabled: true
+  kernel_event_counters_enabled: true
+  kernel_event_counters_per_cpu_enabled: false
+  libbpf_stats_enabled: false
+  resource_utilization_enabled: false
+  state_counters_enabled: false
+  jemalloc_stats_enabled: false
+  plugins_metrics_enabled: false
+  convert_memory_to_mb: true
+
+webserver:
+  enabled: true
+  listen_port: 8765
+  k8s_healthz_endpoint: /healthz
+  ssl_enabled: false
+
+# Process lineage on EVERY syscall alert, including the stock rules, which
+# each name their own output fields and do not agree on what to include.
+# Appending here means the run can ask the same questions of every alert.
+append_output:
+  - match:
+      source: syscall
+    extra_output: "SCA_LINEAGE pid=%proc.pid ppid=%proc.ppid pname=%proc.pname a2=%proc.aname[2] a3=%proc.aname[3] a4=%proc.aname[4] exe=%proc.exepath cmd=%proc.cmdline tty=%proc.tty cid=%container.id image=%container.image.repository ns=%k8s.ns.name pod=%k8s.pod.name"

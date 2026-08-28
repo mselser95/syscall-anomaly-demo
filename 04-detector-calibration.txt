@@ -1,0 +1,25 @@
+DETECTOR CALIBRATION
+
+known-SILENT  30s of ordinary workload behaviour
+  alerts from pods of this cluster : 0
+  alerts from sca-orders           : 0
+  alerts from containers this cluster does not own : 0
+     the eBPF probe is attached to the kernel and observes the whole
+     machine. These come from other kind clusters on the same Docker VM.
+     They are distinguishable because this node's containerd cannot
+     resolve their k8s metadata, so every k8s.* field is null.
+  syscalls observed          : 114355
+  syscall events dropped     : 0
+
+known-FIRING  an interactive shell in sca-canary (a DIFFERENT container)
+  nonce                      : scan3bd03e1dfb
+  alerts rule+canary+nonce   : 1
+  same alert under sca-orders' id : 0   <- calibrates the attributor
+
+2026-08-28T19:04:05.171Z  Notice        Terminal shell in container
+      cid=78fc5d0f3e3f image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1210708 ppid=1209064 pname=containerd-shim a2=None a3=None tty=34816
+      exe=/bin/busybox
+      cmd=sh -c echo scan3bd03e1dfb; sleep 1
+      what=execve
+count=1   (shown: 1; metrics snapshots excluded: 11; other alerts outside this selection: 0)

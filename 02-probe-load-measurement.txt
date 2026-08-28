@@ -1,0 +1,28 @@
+PROBE LOAD MEASUREMENT
+  2026-08-28T19:03:23+0000: Opening 'syscall' source with modern BPF probe.
+
+snapshots            2
+scap.engine_name     modern_bpf
+falco.version        0.44.1
+falco.kernel_release 6.12.76-linuxkit
+scap.n_evts          12979
+scap.n_evts_delta    12978
+scap.n_drops         0
+scap.n_drops_delta   0
+scap.n_drops_perc    0.0
+rules.matches_total  0
+outputs_queue_drops  0
+sha256_rules_file.falco_rules_yaml 1c15d5d543635b76e31cca39d7df8bf4caf50a428613c314d92986a23bfcb617
+sha256_rules_file.sca_rules_yaml 74e7ad76ca49fda8d6c781183bfcfd41bbf2b0130c1f8a25108a8ecbfdc30801
+
+Falco's own start-up log (the lines the run asserts on):
+  2026-08-28T19:03:23+0000: Falco version: 0.44.1 (aarch64)
+  2026-08-28T19:03:23+0000: Falco initialized with configuration files:
+  2026-08-28T19:03:23+0000:    /etc/falco-sca/falco.yaml | schema validation: ok
+  2026-08-28T19:03:23+0000: System info: Linux version 6.12.76-linuxkit (root@buildkitsandbox) (gcc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1 SMP Sun Mar  8 14:41:59 UTC 2026
+  2026-08-28T19:03:23+0000: Loading rules from:
+  2026-08-28T19:03:23+0000:    /etc/falco/falco_rules.yaml | schema validation: ok
+  2026-08-28T19:03:23+0000:    /etc/falco-sca/sca_rules.yaml | schema validation: ok
+  2026-08-28T19:03:23+0000: (26) enabled rules in total
+  2026-08-28T19:03:23+0000: Opening 'syscall' source with modern BPF probe.
+  2026-08-28T19:03:23+0000: One ring buffer every '2' CPUs.

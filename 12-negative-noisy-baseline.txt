@@ -1,0 +1,1124 @@
+CONTROL noisy-baseline -- the self-check
+  rules under test : rules/sca_rules_noisy.yaml (plus the stock 25)
+  baseline window  : 30s of ordinary workload behaviour
+  alerts           : 186 from pods of this cluster, 90 from sca-orders
+                     (72 more from containers this cluster does not own)
+  sensor events    : 104525  drops: 0
+
+2026-08-28T19:02:11.588Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199383 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:11.590Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199384 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:11.591Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199385 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:11.621Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199386 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:11.623Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199387 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:11.624Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199388 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:12.592Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199389 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:12.594Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199390 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:12.594Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199391 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:12.626Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199392 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:12.627Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199393 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:12.628Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199394 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:13.599Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199472 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:13.601Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199473 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:13.601Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199474 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:13.632Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199475 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:13.634Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199476 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:13.634Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199477 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:14.605Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199589 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:14.607Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199590 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:14.607Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199591 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:14.637Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199592 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:14.638Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199593 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:14.640Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199594 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:15.609Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199595 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:15.611Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199596 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:15.613Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199597 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:15.645Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199598 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:15.647Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199599 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:15.648Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199600 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:16.620Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199601 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:16.622Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199602 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:16.623Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199603 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:16.649Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199604 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:16.651Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199605 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:16.652Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199606 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:17.624Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199607 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:17.626Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199608 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:17.626Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199609 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:17.653Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199610 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:17.654Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199611 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:17.655Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199612 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:18.632Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199690 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:18.633Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199691 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:18.633Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199692 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:18.657Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199693 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:18.658Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199694 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:18.659Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199695 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:19.635Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199809 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:19.636Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199810 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:19.637Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199811 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:19.661Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199812 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:19.663Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199813 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:19.663Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199814 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:20.639Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199815 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:20.640Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199816 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:20.641Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199817 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:20.666Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199818 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:20.668Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199819 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:20.669Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199820 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:21.652Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199821 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:21.653Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199822 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:21.654Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199823 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:21.671Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199824 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:21.673Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199825 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:21.674Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199826 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:22.658Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199827 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:22.659Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199828 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:22.660Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199829 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:22.675Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199830 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:22.676Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199831 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:22.676Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199832 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:23.664Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199910 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:23.665Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199911 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:23.665Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1199912 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:23.678Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199913 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:23.679Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199914 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:23.680Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1199915 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:24.668Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200032 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:24.670Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200033 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:24.670Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200034 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:24.683Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200035 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:24.684Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200036 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:24.684Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200037 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:25.677Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200038 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:25.679Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200039 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:25.679Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200040 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:25.686Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200041 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:25.687Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200042 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:25.688Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200043 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:26.681Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200044 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:26.683Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200045 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:26.683Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200046 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:26.691Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200047 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:26.694Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200048 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:26.695Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200049 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:27.688Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200050 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:27.689Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200051 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:27.690Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200052 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:27.701Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200053 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:27.704Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200054 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:27.707Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200055 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:28.700Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200133 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:28.701Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200134 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:28.702Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200135 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:28.709Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200136 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:28.709Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200137 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:28.710Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200138 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:29.705Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200250 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:29.707Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200251 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:29.708Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200252 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:29.712Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200253 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:29.713Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200254 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:29.713Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200255 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:30.709Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200256 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:30.710Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200257 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:30.711Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200258 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:30.715Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200259 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:30.716Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200260 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:30.716Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200261 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:31.714Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200262 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:31.716Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200263 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:31.717Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200264 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:31.718Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200265 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:31.719Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200266 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:31.720Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200267 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:32.723Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200270 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:32.723Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200271 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:32.724Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200272 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:32.725Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200273 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:32.725Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200274 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:32.725Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200275 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:33.727Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200352 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:33.728Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200353 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:33.728Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200354 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:33.733Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200355 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:33.734Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200356 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:33.734Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200357 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:34.730Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200473 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:34.731Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200474 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:34.731Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200475 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:34.736Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200476 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:34.737Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200477 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:34.737Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200478 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:35.736Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200479 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:35.738Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200480 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:35.738Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200481 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:35.739Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200482 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:35.741Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200483 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:35.741Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200484 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:36.740Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200485 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:36.741Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200486 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:36.742Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200487 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:36.743Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200488 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:36.744Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200489 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:36.745Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200490 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:37.746Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200491 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:37.746Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200492 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:37.749Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200493 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:37.749Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200494 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:37.751Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200496 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:37.751Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200495 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:38.754Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200571 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:38.754Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200572 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:38.755Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200573 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:38.755Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200574 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:38.755Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200575 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:38.756Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200576 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:39.278Z  Warning       SCA Process spawned in container
+      cid=a854ca1c4129 image=docker.io/library/import-2026-06-02 ns=kube-system pod=kube-proxy-nkvtq
+      pid=1200692 ppid=None pname=None a2=None a3=None tty=0
+      exe=/usr/sbin/xtables-nft-multi
+      cmd=ip6tables -w 5 -S KUBE-PROXY-CANARY -t mangle
+      what=None
+2026-08-28T19:02:39.280Z  Warning       SCA Process spawned in container
+      cid=a854ca1c4129 image=docker.io/library/import-2026-06-02 ns=kube-system pod=kube-proxy-nkvtq
+      pid=1200693 ppid=None pname=None a2=None a3=None tty=0
+      exe=/usr/sbin/xtables-nft-multi
+      cmd=iptables -w 5 -S KUBE-PROXY-CANARY -t mangle
+      what=None
+2026-08-28T19:02:39.722Z  Warning       SCA Process spawned in container
+      cid=3d6a82f1f190 image=docker.io/kindest/kindnetd ns=kube-system pod=kindnet-xb55b
+      pid=1200694 ppid=None pname=None a2=None a3=None tty=0
+      exe=/usr/sbin/xtables-nft-multi
+      cmd=iptables -t nat -S --wait
+      what=None
+2026-08-28T19:02:39.758Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200695 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:39.758Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200696 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:39.759Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200698 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:39.759Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200697 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:39.760Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200700 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:39.760Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200699 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:39.815Z  Warning       SCA Process spawned in container
+      cid=3d6a82f1f190 image=docker.io/kindest/kindnetd ns=kube-system pod=kindnet-xb55b
+      pid=1200701 ppid=None pname=None a2=None a3=None tty=0
+      exe=/usr/sbin/xtables-nft-multi
+      cmd=iptables -t nat -C KIND-MASQ-AGENT -d 10.244.0.0/16 -j RETURN -m comment --comment kind-masq-agent: local traffic is not subject to MASQUERADE --wait
+      what=None
+2026-08-28T19:02:39.817Z  Warning       SCA Process spawned in container
+      cid=3d6a82f1f190 image=docker.io/kindest/kindnetd ns=kube-system pod=kindnet-xb55b
+      pid=1200702 ppid=1194339 pname=<NA> a2=None a3=None tty=0
+      exe=/usr/sbin/xtables-nft-multi
+      cmd=iptables -t nat -C KIND-MASQ-AGENT -j MASQUERADE -m comment --comment kind-masq-agent: outbound traffic is subject to MASQUERADE (must be last in chain) --wait
+      what=None
+2026-08-28T19:02:39.818Z  Warning       SCA Process spawned in container
+      cid=3d6a82f1f190 image=docker.io/kindest/kindnetd ns=kube-system pod=kindnet-xb55b
+      pid=1200703 ppid=1194339 pname=<NA> a2=None a3=None tty=0
+      exe=/usr/sbin/xtables-nft-multi
+      cmd=iptables -t nat -C POSTROUTING -m addrtype ! --dst-type LOCAL -j KIND-MASQ-AGENT -m comment --comment kind-masq-agent: ensure nat POSTROUTING directs all non-LOCAL destination traffic to our custom KIND-MASQ-AGENT chain --wait
+      what=None
+2026-08-28T19:02:40.765Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200704 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:40.766Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200705 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=nslookup -type=a kubernetes.default.svc.cluster.local
+      what=None
+2026-08-28T19:02:40.767Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200706 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:40.768Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200707 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=cat /srv/health
+      what=None
+2026-08-28T19:02:40.769Z  Warning       SCA Process spawned in container
+      cid=50f53c3c7757 image=docker.io/library/alpine ns=sca-app pod=sca-canary
+      pid=1200708 ppid=1199339 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+2026-08-28T19:02:40.769Z  Warning       SCA Process spawned in container
+      cid=1590a0cccc16 image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1200709 ppid=1199306 pname=sh a2=containerd-shim a3=None tty=0
+      exe=/bin/busybox
+      cmd=sleep 1
+      what=None
+count=186   (shown: 186; metrics snapshots excluded: 9; other alerts outside this selection: 139)

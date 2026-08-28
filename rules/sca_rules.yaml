@@ -1,0 +1,35 @@
+# The ONE rule this demo supplies, loaded alongside the pinned image's stock
+# ruleset (/etc/falco/falco_rules.yaml, 25 rules, sha256 1c15d5d5...).
+#
+# WHY IT EXISTS, stated plainly because it is the honest half of the argument:
+# Falco 0.44.1 ships 25 stable rules and NONE of them covers a write below
+# /etc. `Write below etc` is a real upstream Falco rule, but it lives in the
+# `incubating` maturity tier, which the default ruleset does not load; you get
+# it by installing a second artifact with falcoctl. So the demo's second event
+# -- "a write into /etc inside a production container" -- is not detected by
+# stock Falco at all, and that is a measurement, not a complaint:
+#
+#   $ grep -c '^- rule:' /etc/falco/falco_rules.yaml    -> 25
+#   $ grep -c 'Write below etc' /etc/falco/falco_rules.yaml -> 0
+#
+# The rule below is written here so the run has something to be honest about:
+# events 1 and 3 are detected by rules SOMEBODY ELSE thought of, and event 2 is
+# detected by a rule THIS DEMO thought of. The `uncovered-variants` control
+# then shows all three being walked past, which is the point Forrest et al.
+# make and which no amount of rule-writing removes.
+#
+# It is deliberately the naive rule a person actually writes: a path prefix.
+# Its blind spot is therefore the blind spot of every rule of this shape --
+# it names a place, and the same write to a place it does not name is invisible.
+
+- rule: SCA Write below etc
+  desc: >
+    A file below /etc was opened for writing from inside a container. Written
+    for this demo because the pinned Falco image's stable ruleset does not
+    cover it; upstream's equivalent (`Write below etc`) is an incubating rule
+    that the default artifact does not load.
+  condition: >
+    open_write and container and fd.name startswith /etc/
+  output: "File below /etc opened for writing (file=%fd.name)"
+  priority: ERROR
+  tags: [sca_demo, filesystem]

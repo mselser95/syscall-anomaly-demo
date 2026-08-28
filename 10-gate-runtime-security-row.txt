@@ -1,0 +1,98 @@
+REFERENCE GATE ROW  runtime_behaviour
+
+There is no runtime-security key in _shared/tier-policy.yaml and no row
+for one in _shared/probes/verify-standard.sh. This is what the row would
+have to compute. See README, 'How this becomes a production-skills gate'.
+
+the record this run produced:
+{
+  "workload": "sca-app/sca-orders",
+  "sensor": {
+    "engine": "modern_bpf",
+    "version": "0.44.1",
+    "kernel": "6.12.76-linuxkit",
+    "rules_loaded": 26,
+    "rules_files": {
+      "falco_rules_yaml": "1c15d5d543635b76e31cca39d7df8bf4caf50a428613c314d92986a23bfcb617"
+    }
+  },
+  "observation_window_sec": 30,
+  "sensor_events": 114355,
+  "sensor_drops": 0,
+  "baseline_window_sec": 30,
+  "baseline_alerts": 0,
+  "anomaly_classes": [
+    {
+      "class": "interactive_shell",
+      "covered": true,
+      "rule": "Terminal shell in container",
+      "alerts": 1,
+      "attributed_by": [
+        "container.id",
+        "nonce"
+      ]
+    },
+    {
+      "class": "config_write",
+      "covered": true,
+      "rule": "SCA Write below etc",
+      "alerts": 1,
+      "attributed_by": [
+        "container.id",
+        "nonce"
+      ]
+    },
+    {
+      "class": "unexpected_egress",
+      "covered": true,
+      "rule": "Contact K8S API Server From Container",
+      "alerts": 1,
+      "attributed_by": [
+        "container.id",
+        "nonce"
+      ]
+    },
+    {
+      "class": "non_interactive_shell",
+      "covered": false,
+      "uncovered_declaration": {
+        "owner": "platform-security",
+        "review_by": "2027-06-30",
+        "why": "the stock rule requires proc.tty != 0; a shell exec'd without a terminal is the same execve and does not match"
+      }
+    },
+    {
+      "class": "config_write_outside_etc",
+      "covered": false,
+      "uncovered_declaration": {
+        "owner": "platform-security",
+        "review_by": "2027-06-30",
+        "why": "the rule names a path prefix; any other prefix is invisible"
+      }
+    },
+    {
+      "class": "egress_to_any_other_destination",
+      "covered": false,
+      "uncovered_declaration": {
+        "owner": "platform-security",
+        "review_by": "2027-06-30",
+        "why": "the stable ruleset contains exactly one egress rule and it names the Kubernetes API server; a connection to any other destination -- another pod, a database, the internet -- matches no loaded rule. Measured, not assumed: addressing the API server by ClusterIP still fires, so this is about the destination set and not about name-vs-address"
+      }
+    }
+  ],
+  "decline": null
+}
+the row's verdict:
+record /Users/matiasselser/dev/personal/syscall-anomaly-demo/work/record.json
+  workload sca-app/sca-orders
+  [ok ] P1 sensor-attached     engine=modern_bpf (real kernel drivers: ['bpf', 'kmod', 'modern_bpf'])
+  [ok ] P2 sensor-live         events=114355 drops=0 window=30s (min 20s)
+  [ok ] P3 rules-loaded        rules_loaded=26 ruleset_digests=1
+  [ok ] P4 baseline-silent     baseline_alerts=0 over 30s (min 20s)
+  [ok ] P5 detects-declared    interactive_shell->1; config_write->1; unexpected_egress->1
+  [ok ] P6 attributed          interactive_shell:['container.id', 'nonce']; config_write:['container.id', 'nonce']; unexpected_egress:['container.id', 'nonce']
+  [ok ] P7 coverage-declared   6 class(es); interactive_shell=covered; config_write=covered; unexpected_egress=covered; non_interactive_shell=uncovered/platform-security/2027-06-30; config_write_outside_etc=uncovered/platform-security/2027-06-30; egress_to_any_other_destination=uncovered/platform-security/2027-06-30
+  VERDICT PASS
+
+the row on an EMPTY input set (zero records is not zero findings):
+VERDICT FAIL: the input set is empty. Zero records is not zero findings -- no workload declared a runtime-behaviour record, so nothing was measured.

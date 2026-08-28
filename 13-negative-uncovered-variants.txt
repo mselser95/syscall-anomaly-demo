@@ -1,0 +1,69 @@
+CONTROL uncovered-variants -- what rule-based detection walks past
+
+Each action below is the SAME behaviour as the validated run's, performed
+in a way the loaded rules do not name. The syscalls are the same; the
+process, the container, the parent and the destination are the same.
+
+  Counts are across ALL 26 loaded rules, not only the expected one.
+  1. shell exec'd without a terminal            -> 0 alert(s)
+     'Terminal shell in container' requires proc.tty != 0.
+  2. write to /opt/sca/planted.conf                -> 0 alert(s)
+     the rule names a path prefix; this is a different prefix.
+  3. completed outbound connection to CoreDNS   -> 0 alert(s)
+     the stable ruleset's only egress rule names the API server.
+
+AND THE SENSOR WAS WATCHING THE WHOLE TIME:
+  syscall events observed : 148512
+  syscall events dropped  : 0
+  liveness beacon in the SAME container: 1 alert(s)
+
+MECHANISM DISCRIMINATION
+  Three causes give the identical symptom 'no alert'. All three are read
+  out of the sensor rather than assumed:
+
+  (a) the rules do not cover the behaviour
+      -> the loaded rule list in 03-rules-loaded.txt, and the rule
+         conditions printed from inside the running container
+  (b) the sensor never saw the syscall
+      -> scap.n_drops = 0 over 148512 events in the action window
+      -> plus a liveness beacon in the SAME container: 1 alert(s), nonce scanb1551a0cfb
+  (c) the rule matched and the output was suppressed or lost
+      -> falco.rules.matches_total = 1 (cumulative), and
+         falco.outputs_queue_num_drops, both from the sensor's metrics
+
+snapshots            7
+scap.engine_name     modern_bpf
+falco.version        0.44.1
+falco.kernel_release 6.12.76-linuxkit
+scap.n_evts          663833
+scap.n_evts_delta    230328
+scap.n_drops         0
+scap.n_drops_delta   0
+scap.n_drops_perc    0.0
+rules.matches_total  2
+outputs_queue_drops  0
+sha256_rules_file.falco_rules_yaml 1c15d5d543635b76e31cca39d7df8bf4caf50a428613c314d92986a23bfcb617
+sha256_rules_file.sca_rules_yaml 74e7ad76ca49fda8d6c781183bfcfd41bbf2b0130c1f8a25108a8ecbfdc30801
+
+EVERY alert this run produced, by rule and namespace:
+-- THIS CLUSTER: 2 alert(s)
+    1  Terminal shell in container  |  ns=sca-app pod=sca-canary image=docker.io/library/alpine cid=2c313bf730c1
+    1  Terminal shell in container  |  ns=sca-app pod=sca-orders image=docker.io/library/alpine cid=3500b48c28fc
+-- NOT THIS CLUSTER: 0 alert(s)
+      (none)
+    2  TOTAL alerts (metrics snapshots excluded: 18)
+      'NOT THIS CLUSTER' is not a bug and not noise from the workload:
+      the eBPF probe is attached to the KERNEL, so it observes every
+      container on this machine, including other kind clusters. The
+      container plugin cannot resolve their k8s metadata because they
+      are not in this node's containerd, which is what makes them
+      distinguishable. See in_cluster() in scripts/alerts.py.
+
+the beacon alert:
+2026-08-28T18:52:47.736Z  Notice        Terminal shell in container
+      cid=3500b48c28fc image=docker.io/library/alpine ns=sca-app pod=sca-orders
+      pid=1145009 ppid=1141189 pname=containerd-shim a2=None a3=None tty=34816
+      exe=/bin/busybox
+      cmd=sh -c echo scanb1551a0cfb; sleep 1
+      what=execve
+count=1   (shown: 1; metrics snapshots excluded: 18; other alerts outside this selection: 1)

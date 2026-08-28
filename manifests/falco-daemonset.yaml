@@ -1,0 +1,69 @@
+# Falco as a DaemonSet on the one node. The ConfigMap it mounts is built by
+# run-demo.sh from manifests/falco.yaml.tmpl and one of rules/*.yaml, so that
+# the control which changes the ruleset changes a FILE, not a code path.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sca-falco
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: sca-falco
+  namespace: sca-falco
+spec:
+  selector:
+    matchLabels: { app: sca-falco }
+  template:
+    metadata:
+      labels: { app: sca-falco }
+    spec:
+      # hostPID so Falco's /host/proc scan sees the node's whole process table,
+      # not just its own namespace. Without it Falco cannot build the thread
+      # table and scap_init fails.
+      hostPID: true
+      hostNetwork: true
+      # ClusterFirstWithHostNet is load-bearing for the `Contact K8S API Server
+      # From Container` rule. Its k8s_api_server macro is
+      # fd.sip.name="kubernetes.default.svc.cluster.local", and Falco resolves
+      # that NAME itself. With hostNetwork and the default DNS policy Falco
+      # would use the node's resolver, fail to resolve a cluster-internal name,
+      # and the rule would never match anything -- silently.
+      tolerations:
+        - operator: Exists
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+        - name: falco
+          # Falco 0.44.1, pinned by the multi-platform index digest.
+          image: falcosecurity/falco@sha256:d0cfe422d6ac0e0f20857798f46c7d7273210e1b064b22821e4e6e7f843cde6b
+          # The image entrypoint runs falcoctl, which reaches out to an OCI
+          # registry to fetch rules at start-up. This demo pins its detection
+          # logic by digest instead, so the entrypoint is bypassed and falco is
+          # invoked directly: no network at run time, and the ruleset that is
+          # measured is the ruleset that shipped in the pinned image.
+          command: ["/usr/bin/falco"]
+          args: ["-c", "/etc/falco-sca/falco.yaml"]
+          securityContext:
+            privileged: true
+          resources:
+            requests: { cpu: 100m, memory: 512Mi }
+            limits: { memory: 1Gi }
+          startupProbe:
+            httpGet: { path: /healthz, port: 8765 }
+            failureThreshold: 30
+            periodSeconds: 2
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8765 }
+            periodSeconds: 10
+          volumeMounts:
+            - { name: cfg, mountPath: /etc/falco-sca }
+            - { name: proc, mountPath: /host/proc, readOnly: true }
+            # /host prefix: the image sets HOST_ROOT=/host and the container
+            # plugin prefixes its socket paths with it.
+            - { name: containerd, mountPath: /host/run/containerd/containerd.sock }
+            - { name: bpffs, mountPath: /sys/fs/bpf }
+      volumes:
+        - { name: cfg, configMap: { name: sca-falco-config } }
+        - { name: proc, hostPath: { path: /proc } }
+        - { name: containerd, hostPath: { path: /run/containerd/containerd.sock } }
+        - { name: bpffs, hostPath: { path: /sys/fs/bpf, type: DirectoryOrCreate } }

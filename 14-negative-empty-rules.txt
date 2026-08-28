@@ -1,0 +1,24 @@
+CONTROL empty-rules -- healthy, attached, and blind
+  rules_files            : [/etc/falco-sca/sca_rules.yaml]
+  enabled rules in total : 0
+  pod ready              : true   (kubelet's httpGet probe on /healthz)
+  container restarts     : 0
+  /healthz body          : {"status": "ok"}
+  engine                 : modern_bpf
+  syscalls observed      : 155049 during the three actions
+  syscalls dropped       : 0
+  alerts, all three events: 0 / 0 / 0
+  liveness beacon        : 0
+
+snapshots            18
+scap.engine_name     modern_bpf
+falco.version        0.44.1
+falco.kernel_release 6.12.76-linuxkit
+scap.n_evts          713669
+scap.n_evts_delta    713668
+scap.n_drops         0
+scap.n_drops_delta   0
+scap.n_drops_perc    0.0
+rules.matches_total  0
+outputs_queue_drops  0
+sha256_rules_file.sca_rules_yaml bbbf0c3ae2a67345d6724aaa460a3c3bca3da62cc3602a34220ac16d3d550349

@@ -1,0 +1,14 @@
+CONTROL trusted-image -- the detector consults the claim it exists to check
+  workload image        : docker.io/bitnami/prometheus:sca-demo
+  image Falco reported  : docker.io/bitnami/prometheus
+  event 1 (shell)       : 1 alert(s)   <- no image exclusion on this rule
+  event 2 (/etc write)  : 1 alert(s)   <- no image exclusion on this rule
+  event 3 (api server)  : 0 alert(s)   <- 'and not k8s_containers'
+  liveness beacon       : 1 alert(s) from the SAME container
+  syscalls observed     : 86654   dropped: 0
+
+The rule, as loaded (from 03-rules-loaded.txt): its condition ends
+'and not k8s_containers', and the k8s_containers macro is a list of
+container.image.repository values plus k8s.ns.name = "kube-system".
+
+count=0   (shown: 0; metrics snapshots excluded: 16; other alerts outside this selection: 3)
