@@ -526,9 +526,16 @@ from the workload" claim in the run would be decoration.
   whole machine does not depend on that number being non-zero — but the
   *illustration* does.
 - **Single kernel, single architecture.** Linux 6.12.76-linuxkit on arm64, under
-  Docker Desktop. Falco 0.39.2's modern eBPF probe does **not** initialise on
-  this kernel; 0.44.1 does. Neither result generalises to another kernel without
-  measuring it, which is what step 3 exists to do.
+  Docker Desktop. Falco 0.39.2 does **not** initialise on this kernel and 0.44.1
+  does; **the reason 0.39.2 fails was never determined** and nothing here should
+  be read as a claim about it. Neither result generalises to another kernel
+  without measuring it, which is exactly what step 3 exists to do — and why it
+  STOPS rather than continuing if the engine is not `modern_bpf`.
+- **The clean-clone run reused images already in the local Docker store.** The
+  pins are digests, so what ran is what is pinned, but the pull path itself was
+  exercised on the first run of the day and not re-exercised from empty. A
+  machine with no `kindest/node`, `falcosecurity/falco` or `alpine` layers will
+  spend a few minutes pulling before step 2.
 - **The gate row is a REFERENCE, not an installed probe.** It is not wired into
   `verify-standard.sh`. Nothing in this repo makes any other repo run it.
 
@@ -648,15 +655,23 @@ invisible half is per-repo and does not.
 Every item below was found by running something, and every one of them is a
 place this demo was wrong in a way that would have shipped.
 
-- **`Falco 0.39.2` fails to initialise on this kernel, and says nothing useful
-  about why.** Its entire diagnostic is `Error: Initialization issues during
-  scap_init`. Four hypotheses were plausible (BTF missing, ring-buffer size, CPU
-  topology, an arm64 CO-RE relocation) and all four were wrong. **Falco 0.44.1
-  on the same kernel prints the actual cause**: `the directory '/host/proc/'
-  doesn't exist on the system` — a missing mount, not the eBPF probe at all. The
-  demo would have shipped "the modern eBPF probe does not load on LinuxKit",
-  which is a false and quite convincing sentence. Two causes, one symptom; the
-  newer tool discriminated them.
+- **`Falco 0.39.2` fails to initialise on this kernel, and its entire diagnostic
+  is `Error: Initialization issues during scap_init`.** Four hypotheses were
+  plausible — BTF missing, ring-buffer size, CPU topology, an arm64 CO-RE
+  relocation — and each was checked and rejected (`/sys/kernel/btf/vmlinux` is
+  present at 6.3MB, `CONFIG_DEBUG_INFO_BTF=y`, all 16 CPUs online and possible,
+  memlock unlimited). **I never determined why 0.39.2 fails**, and this repo does
+  not claim to know.
+
+  What upgrading did establish is sharper, and it is why the demo would have
+  shipped a false sentence. Falco 0.44.1 emits the same class of failure with a
+  real message: `the directory '/host/proc/' doesn't exist on the system`. So
+  `scap_init` covers at least one cause that has nothing to do with eBPF at all —
+  a missing bind mount. Had 0.44.1 not existed, the honest conclusion available
+  from 0.39.2's output was *"something in initialisation failed"*, and the
+  conclusion I was about to write was *"the modern eBPF probe does not load on
+  LinuxKit"*, which is convincing, useful-sounding, and unsupported. Two causes,
+  one symptom, and the symptom was all the tool would say.
 - **`falcosecurity/falco-no-driver` stops at 0.39.2 on Docker Hub; the current
   releases are under `falcosecurity/falco`.** Reading one repository's tag list
   as "the latest Falco" cost an hour of debugging a version eighteen months old
